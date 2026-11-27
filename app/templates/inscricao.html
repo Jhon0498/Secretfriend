@@ -1,0 +1,97 @@
+
+{% extends "base.html" %}
+
+{% block title %}Inscrição | Amigo Secreto{% endblock %}
+
+{% block content %}
+
+<section class="signup-page">
+
+    <div class="signup-content">
+
+        <a class="signup-brand" href="{{ url_for('main.index') }}">
+            AMIGO SECRETO
+        </a>
+
+        <div class="signup-heading">
+            <span class="signup-eyebrow">NOSSA FAMÍLIA · 2026</span>
+
+            <h1>Sua participação começa aqui.</h1>
+
+            <p>
+                Preencha seus dados para confirmar sua presença
+                no nosso encontro de família.
+            </p>
+        </div>
+
+        <div class="signup-card">
+
+            <div class="signup-card-heading">
+                <span>INSCRIÇÃO</span>
+                <h2>Seus dados</h2>
+                <p>Informe os dados que usaremos para entrar em contato.</p>
+            </div>
+
+            {% with mensagens = get_flashed_messages(with_categories=true) %}
+                {% for categoria, mensagem in mensagens %}
+                    <div class="mensagem mensagem-{{ categoria }}">
+                        {{ mensagem }}
+                    </div>
+                {% endfor %}
+            {% endwith %}
+
+            <form method="POST" class="signup-form">
+                {{ formulario.hidden_tag() }}
+
+                <div class="form-group">
+                    {{ formulario.nome.label }}
+                    {{ formulario.nome(
+                        placeholder="Ex.: João da Silva",
+                        autocomplete="name"
+                    ) }}
+
+                    {% for erro in formulario.nome.errors %}
+                        <span class="form-error">{{ erro }}</span>
+                    {% endfor %}
+                </div>
+
+                <div class="form-group">
+                    {{ formulario.email.label }}
+                    {{ formulario.email(
+                        placeholder="Ex.: joao@email.com",
+                        type="email",
+                        autocomplete="email"
+                    ) }}
+
+                    {% for erro in formulario.email.errors %}
+                        <span class="form-error">{{ erro }}</span>
+                    {% endfor %}
+                </div>
+
+                {{ formulario.enviar(
+                    class="signup-button",
+                    value="Confirmar minha inscrição"
+                ) }}
+            </form>
+
+            <p class="signup-privacy">
+                Seus dados serão utilizados exclusivamente para
+                organizar o amigo secreto.
+            </p>
+
+        </div>
+
+        <a class="signup-back" href="{{ url_for('main.index') }}">
+            ← Voltar para página inicial
+        </a>
+
+        <p class="signup-verse">
+            "Que tudo seja feito com amor."
+            <span>1 Coríntios 16:14</span>
+        </p>
+
+    </div>
+
+</section>
+
+{% endblock %}
